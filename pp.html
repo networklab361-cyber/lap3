@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Practice Lab</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .highlight {
+      background-color: yellow;
+    }
+    .active {
+      border: 2px solid red;
+    }
+    .card {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 id="title">DOM Practice Lab</h1>
+  <h2>Sample Subheading</h2>
+
+  <p>This is paragraph one.</p>
+  <p class="highlight">This is paragraph two with highlight class.</p>
+  <p>This is paragraph three.</p>
+
+  <div id="container">
+    <p>Inside a div container</p>
+  </div>
+
+  <ul id="list">
+    <li>List Item 1</li>
+    <li>List Item 2</li>
+    <li>List Item 3</li>
+  </ul>
+
+  <img id="sampleImage" src="https://placehold.co/100x100" alt="Sample">
+
+  <div id="output"></div>
+
+  <button id="mainButton">Click Me</button>
+  <input type="text" id="userInput" placeholder="Type something">
+  <button id="displayButton">Display Text</button>
+
+  <script>
+    // ==============================
+    // Part 1: Basic Styling
+    // ==============================
+
+    // 1. change h1 color to red
+    document.getElementById("title").style.color = "red";
+
+    // 2. all paragraphs get light gray background
+    document.querySelectorAll("p").forEach(p => {
+      p.style.backgroundColor = "lightgray";
+    });
+
+    // 3. change title text
+    document.getElementById("title").textContent = "Welcome to the DOM Lab!";
+
+    // 4. add border to all divs
+    document.querySelectorAll("div").forEach(div => {
+      div.style.border = "1px solid black";
+    });
+
+    // 5. make the h1 bigger
+    document.querySelector("h1").style.fontSize = "36px";
+
+    // 6. make highlight class text blue
+    document.querySelectorAll(".highlight").forEach(el => {
+      el.style.color = "blue";
+    });
+
+    // 7. add 'active' class to the first div
+    document.querySelector("div").classList.add("active");
+
+    // 8. body bg color
+    document.body.style.backgroundColor = "lightblue";
+
+    // 9. set p font to Arial
+    document.querySelectorAll("p").forEach(p => {
+      p.style.fontFamily = "Arial";
+    });
+
+    // 10. change image source
+    document.getElementById("sampleImage").src = "https://placehold.co/150x150";
+
+
+    // ==============================
+    // Part 2: Creating Elements
+    // ==============================
+
+    // 11. add new paragraph
+    const newP = document.createElement("p");
+    newP.textContent = "This is a new paragraph added dynamically.";
+    document.body.appendChild(newP);
+
+    // 12. add new list item
+    const newLi = document.createElement("li");
+    newLi.textContent = "New List Item";
+    document.getElementById("list").appendChild(newLi);
+
+    // 13. create a button inside div
+    const newBtn = document.createElement("button");
+    newBtn.textContent = "Click Me!";
+    document.querySelector("div").appendChild(newBtn);
+
+    // 14. create h2 and insert before first paragraph
+    const newH2 = document.createElement("h2");
+    newH2.textContent = "Inserted H2 Title";
+    const firstP = document.querySelector("p");
+    document.body.insertBefore(newH2, firstP);
+
+    // 15. create small image
+    const img = document.createElement("img");
+    img.src = "https://placehold.co/80x80";
+    img.width = 80;
+    img.height = 80;
+    document.body.appendChild(img);
+
+    // 16. add 3 extra list items
+    for(let i=1; i<=3; i++){
+      const li = document.createElement("li");
+      li.textContent = "Extra Item " + i;
+      document.getElementById("list").appendChild(li);
+    }
+
+    // 17. create div with class card
+    const card = document.createElement("div");
+    card.className = "card";
+    card.textContent = "This is a card div.";
+    document.body.appendChild(card);
+
+    // 18. add paragraph with name
+    const nameP = document.createElement("p");
+    nameP.textContent = "Created by Azz Qattosh.";
+    document.body.appendChild(nameP);
+
+    // 19. add [Edited] span to all paragraphs
+    document.querySelectorAll("p").forEach(p => {
+      const span = document.createElement("span");
+      span.textContent = " [Edited]";
+      p.appendChild(span);
+    });
+
+    // 20. remove last li
+    const ul = document.getElementById("list");
+    ul.removeChild(ul.lastElementChild);
+
+
+    // ==============================
+    // Part 3: Events
+    // ==============================
+
+    // 21. simple click alert
+    document.getElementById("mainButton").addEventListener("click", () => {
+      alert("Button clicked!");
+    });
+
+    // 22. change div background on click
+    document.querySelector("div").addEventListener("click", e => {
+      e.target.style.backgroundColor = "lightgreen";
+    });
+
+    // 23 + 24. hover makes bold, leave resets
+    document.querySelectorAll("p").forEach(p => {
+      p.addEventListener("mouseenter", () => p.style.fontWeight = "bold");
+      p.addEventListener("mouseleave", () => p.style.fontWeight = "normal");
+    });
+
+    // 25. hide image button
+    const hideBtn = document.createElement("button");
+    hideBtn.textContent = "Hide Image";
+    hideBtn.onclick = () => {
+      document.getElementById("sampleImage").classList.add("hidden");
+    };
+    document.body.appendChild(hideBtn);
+
+    // 26. show image button
+    const showBtn = document.createElement("button");
+    showBtn.textContent = "Show Image";
+    showBtn.onclick = () => {
+      document.getElementById("sampleImage").classList.remove("hidden");
+    };
+    document.body.appendChild(showBtn);
+
+    // 27. counter button
+    let counter = 0;
+    const counterBtn = document.createElement("button");
+    counterBtn.textContent = "Count: 0";
+    counterBtn.onclick = () => {
+      counter++;
+      counterBtn.textContent = "Count: " + counter;
+    };
+    document.body.appendChild(counterBtn);
+
+    // 28. display input value
+    document.getElementById("displayButton").addEventListener("click", () => {
+      const val = document.getElementById("userInput").value;
+      document.getElementById("output").textContent = "You typed: " + val;
+    });
+
+    // 29. random background color
+    const colorBtn = document.createElement("button");
+    colorBtn.textContent = "Random Background";
+    colorBtn.onclick = () => {
+      document.body.style.backgroundColor =
+        "#" + Math.floor(Math.random() * 16777215).toString(16);
+    };
+    document.body.appendChild(colorBtn);
+
+    // 30. show key pressed
+    document.addEventListener("keydown", e => {
+      document.getElementById("output").textContent = "Key pressed: " + e.key;
+    });
+
+
+    // ==============================
+    // Part 4: DOM Traversing
+    // ==============================
+
+    // 31. modify first li
+    document.querySelector("li").textContent = "Modified First Item";
+
+    // 32. log input value on button click
+    document.getElementById("displayButton").addEventListener("click", () => {
+      console.log(document.getElementById("userInput").value);
+    });
+
+    // 33. count paragraphs
+    alert("There are " + document.querySelectorAll("p").length + " paragraph(s).");
+
+    // 34. remove all paragraphs
+    document.querySelectorAll("p").forEach(p => p.remove());
+
+    // 35. replace h2
+    const oldH2 = document.querySelector("h2");
+    const newH2r = document.createElement("h2");
+    newH2r.textContent = "This is a new replaced H2";
+    oldH2.replaceWith(newH2r);
+
+    // 36. add highlight class to all li
+    document.querySelectorAll("li").forEach(li => {
+      li.classList.add("highlight");
+    });
+
+    // 37. toggle active class on div click
+    document.querySelectorAll("div").forEach(div => {
+      div.addEventListener("click", () => div.classList.toggle("active"));
+    });
+
+    // 38. clone image
+    const clone = document.getElementById("sampleImage").cloneNode(true);
+    document.body.appendChild(clone);
+
+    // 39. scroll to bottom
+    const scrollBtn = document.createElement("button");
+    scrollBtn.textContent = "Scroll to Bottom";
+    scrollBtn.onclick = () => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    };
+    document.body.appendChild(scrollBtn);
+
+    // 40. build list from array
+    const arr = ["Apple", "Banana", "Cherry"];
+    const newList = document.createElement("ul");
+    newList.innerHTML = arr.map(item => `<li>${item}</li>`).join("");
+    document.body.appendChild(newList);
+  </script>
+</body>
+</html>
